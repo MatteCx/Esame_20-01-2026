@@ -8,7 +8,14 @@ class Controller:
         self._model = model
 
     def handle_create_graph(self, e):
-        pass
+        try:
+            min = int(self._view.txtNumAlbumMin.value)
+        except ValueError:
+            print("valore non valido")
+            self._view.create_alert("valore inserito NON valido, deve essere un intero")
+            return
+        self._model.build_graph(min)
+        print("Graph succesfully created")
 
     def handle_connected_artists(self, e):
         pass
