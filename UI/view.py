@@ -20,6 +20,8 @@ class View:
         self.txtMinDuration = None
         self.btnSearchArtists = None
         self.txt_result = None
+        self.txtMaxArtists = None
+        self._btnCreateGraph = None
 
     def load_interface(self):
         self._title = ft.Text("Gestione Artisti e Generi", color="blue", size=24)
@@ -34,7 +36,7 @@ class View:
 
         #row2
         self.ddArtist = ft.Dropdown(label="Artista", width = 250, disabled=True)
-        self.btnArtistsConnected = ft.ElevatedButton(text="Artisti collegati", width = 150, disabled=True, on_click=self._controller.handle_connected_artists )
+        self.btnArtistsConnected = ft.ElevatedButton(text="Artisti collegati", width = 150, disabled=True, on_click=self._controller.handle_connected_artists)
         row2 = ft.Row([self.ddArtist, self.btnArtistsConnected],
                       alignment=ft.MainAxisAlignment.CENTER)
         self._page.controls.append(row2)
@@ -42,7 +44,7 @@ class View:
         #row3
         self.txtMaxArtists = ft.TextField( label="Numero massimo artisti", width=300, disabled=True)
         self.txtMinDuration = ft.TextField( label="Durata minima (minuti)", width=250, disabled=True)
-        self.btnSearchArtists = ft.ElevatedButton(text="Cerca cammino da artista", disabled=True)
+        self.btnSearchArtists = ft.ElevatedButton(text="Cerca cammino da artista", disabled=True, on_click=self._controller.handle_search_artists)
         row3 = ft.Row([self.txtMinDuration, self.txtMaxArtists, self.btnSearchArtists],
                       alignment=ft.MainAxisAlignment.CENTER)
         self._page.controls.append(row3)
